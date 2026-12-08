@@ -1,26 +1,291 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-darkest: #e6f2ed;
+  --bg-primary: #f4faf7;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #ecf7f2;
+  --bg-canvas: #f4faf7;
+  --bg-surface: #ffffff;
+  --text-primary: #061510;
+  --text-secondary: #37574b;
+  --text-muted: #527366;
+  --accent-primary: #059669;
+  --accent-secondary: #10b981;
+  --accent-highlight: #047857;
+
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.62);
+  --glass-bg-surface: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(236, 247, 242, 0.72) 100%
+  );
+  --glass-bg-elevated: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(236, 247, 242, 0.84) 100%
+  );
+  --glass-bg-pill: rgba(255, 255, 255, 0.80);
+  --border-subtle: rgba(6, 21, 16, 0.09);
+  --border-glass: rgba(16, 185, 129, 0.22);
+  --border-strong: rgba(16, 185, 129, 0.42);
+  --inner-highlight: rgba(255, 255, 255, 0.92);
+  --grid-line: rgba(16, 185, 129, 0.06);
+  --spotlight-color: rgba(16, 185, 129, 0.11);
+}
+
+.dark {
+  --bg-darkest: #020a06;
+  --bg-primary: #061510;
+  --bg-secondary: #0b2119;
+  --bg-elevated: #142a22;
+  --bg-canvas: #061510;
+  --bg-surface: #0b2119;
+  --text-primary: #f0fdf4;
+  --text-secondary: #a3bdb3;
+  --text-muted: #7d9b8f;
+  --accent-primary: #10b981;
+  --accent-secondary: #34d399;
+  --accent-highlight: #6ee7b7;
+
+  --glass-surface: rgba(255, 255, 255, 0.04);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.035);
+  --glass-bg-surface: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(11, 33, 25, 0.52) 60%,
+    rgba(2, 10, 6, 0.72) 100%
+  );
+  --glass-bg-elevated: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(20, 42, 34, 0.62) 55%,
+    rgba(6, 21, 16, 0.84) 100%
+  );
+  --glass-bg-pill: rgba(6, 21, 16, 0.72);
+  --border-subtle: rgba(110, 231, 183, 0.11);
+  --border-glass: rgba(110, 231, 183, 0.15);
+  --border-strong: rgba(52, 211, 153, 0.34);
+  --inner-highlight: rgba(255, 255, 255, 0.14);
+  --grid-line: rgba(110, 231, 183, 0.04);
+  --spotlight-color: rgba(16, 185, 129, 0.13);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-darkest: var(--bg-darkest);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-emerald-primary: var(--accent-primary);
+  --color-emerald-secondary: var(--accent-secondary);
+  --color-mint-highlight: var(--accent-highlight);
+  --font-sans: var(--font-manrope), var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-geist), var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      var(--bg-secondary) 0%,
+      var(--bg-canvas) 55%,
+      var(--bg-darkest) 100%
+    );
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* Masked minimal architectural spatial grid */
+.bg-spatial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+/* Extremely fine grain texture */
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Deep Emerald Liquid Glass Hierarchy (20px - 40px blur, 16px - 28px radii) */
+.glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    0 12px 32px -18px rgba(2, 10, 6, 0.72);
+}
+
+.glass-panel {
+  background: var(--glass-bg-surface);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    inset 0 -1px 0 0 rgba(110, 231, 183, 0.04),
+    0 24px 60px -22px rgba(2, 10, 6, 0.85);
+}
+
+.glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(36px) saturate(165%);
+  -webkit-backdrop-filter: blur(36px) saturate(165%);
+  border: 1px solid rgba(110, 231, 183, 0.2);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 24px -12px rgba(16, 185, 129, 0.12),
+    0 32px 84px -26px rgba(2, 10, 6, 0.92);
+}
+
+:root:not(.dark) .glass-elevated {
+  border-color: rgba(16, 185, 129, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 24px 64px -24px rgba(6, 21, 16, 0.14);
+}
+
+.glass-nav {
+  background: var(--glass-bg-pill);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    inset 0 1px 0 0 var(--inner-highlight),
+    0 18px 48px -18px rgba(2, 10, 6, 0.86);
+}
+
+/* Mobile GPU optimisation */
+@media (max-width: 640px) {
+  .glass-subtle,
+  .glass-panel,
+  .glass-elevated,
+  .glass-nav {
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+  }
+}
+
+/* Solid surface fallback */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-subtle,
+  .glass-panel,
+  .glass-elevated,
+  .glass-nav {
+    background: var(--bg-secondary);
+  }
+}
+
+/* Restrained Mint-Glass Edge Refraction */
+.glass-refraction-ring {
+  position: relative;
+}
+.glass-refraction-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(110, 231, 183, 0.24) 38%,
+    rgba(16, 185, 129, 0.16) 72%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Restrained Mint / Emerald Accent Text (for secondary hero tagline & select phrases only) */
+.emerald-accent-text {
+  background: linear-gradient(
+    115deg,
+    #f0fdf4 0%,
+    #6ee7b7 45%,
+    #34d399 82%,
+    #10b981 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .emerald-accent-text {
+  background: linear-gradient(
+    115deg,
+    #064e3b 0%,
+    #059669 55%,
+    #10b981 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle Specular Light Sweep on Liquid Glass Buttons */
+@keyframes glass-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.glass-btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 253, 244, 0.26),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.glass-btn-shine:hover::after {
+  animation: glass-sweep 0.9s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn-shine:hover::after {
+    animation: none;
+  }
+}
+
+/* Accessible Mint Focus Ring */
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
 }
